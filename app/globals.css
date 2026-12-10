@@ -2412,17 +2412,26 @@ html.lenis body {
   background: rgba(19, 27, 58, 0.9);
   border: 1px solid rgba(115, 138, 212, 0.28);
   flex-shrink: 0;
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.28s ease;
 }
 .st-journey-step.is-lit .st-journey-node {
   background: linear-gradient(135deg, #22d3ee, #6366f1 55%, #a855f7);
   border-color: transparent;
   box-shadow: 0 0 24px rgba(67, 198, 247, 0.42);
+  transform: scale(1.04);
 }
 .st-journey-line {
   width: 2px;
   flex: 1;
   min-height: 36px;
   background: rgba(115, 138, 212, 0.22);
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease;
 }
 .st-journey-step.is-line-lit .st-journey-line {
   background: linear-gradient(180deg, #22d3ee, #7c3aed);

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from '../../components/LocalizedLink';
 import Navbar from '../../components/Navbar';
 import FooterSection from '../../components/Footer';
@@ -236,6 +236,33 @@ export default function AboutPage() {
   const { isEn } = useLanguage();
   const [openFaq, setOpenFaq] = useState(0);
   const [activeValue, setActiveValue] = useState(0);
+  const [litJourneyStep, setLitJourneyStep] = useState(0);
+  const journeyRef = useRef(null);
+
+  useEffect(() => {
+    const updateJourney = () => {
+      const container = journeyRef.current;
+      if (!container) return;
+      const steps = Array.from(container.querySelectorAll('.st-journey-step'));
+      const triggerY = window.innerHeight * 0.72;
+      let highestLit = 0;
+      steps.forEach((stepEl, i) => {
+        const rect = stepEl.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          highestLit = i;
+        }
+      });
+      setLitJourneyStep(highestLit);
+    };
+
+    updateJourney();
+    window.addEventListener('scroll', updateJourney, { passive: true });
+    window.addEventListener('resize', updateJourney, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateJourney);
+      window.removeEventListener('resize', updateJourney);
+    };
+  }, []);
 
   const moveValues = (direction) => {
     setActiveValue((current) => (current + direction + PRINCIPLES.length) % PRINCIPLES.length);
@@ -418,10 +445,10 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <ol className="st-journey-timeline">
+            <ol ref={journeyRef} className="st-journey-timeline">
               {JOURNEY_STEPS.map((st, idx) => {
-                const isLit = idx < 3;
-                const isLineLit = idx < 2;
+                const isLit = idx <= litJourneyStep;
+                const isLineLit = idx < litJourneyStep;
                 return (
                   <li
                     key={st.num}
