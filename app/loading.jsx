@@ -1,7 +1,9 @@
-import { getRequestLang } from '../lib/seo';
+'use client';
 
-export default async function GlobalLoading() {
-  const isEn = (await getRequestLang()) === 'en';
+import { useLanguage } from '../components/LanguageProvider';
+
+export default function GlobalLoading() {
+  const { isEn } = useLanguage();
 
   return (
     <div
