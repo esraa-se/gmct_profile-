@@ -204,7 +204,7 @@ export default function AccountPage() {
                       type="text"
                       className="ct-input"
                       minLength={2}
-                      maxLength={25}
+                      maxLength={18}
                       aria-invalid={Boolean(fieldErrors.name)}
                       aria-describedby={fieldErrors.name ? 'acc-name-error' : undefined}
                       value={editName}
