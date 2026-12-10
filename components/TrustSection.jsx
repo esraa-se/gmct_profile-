@@ -155,6 +155,7 @@ function StarRow({ filledCount, isEn }) {
 export default function TrustSection() {
   const { isEn } = useLanguage();
   const testimonials = isEn ? TESTIMONIALS_EN : TESTIMONIALS_AR;
+  const marqueeTestimonials = [...testimonials, ...testimonials];
 
   return (
     <>
@@ -208,46 +209,47 @@ export default function TrustSection() {
           </div>
         </div>
 
-        <div className="trust-grid">
-          {testimonials.map((t) => (
-            <article
-              key={t.author}
-              className="quote-card"
-              data-reveal
-              data-depth="16"
-              style={{ '--rd': t.delay }}
-            >
-              <div className="quote-top">
-                <div className="quote-rating">
-                  <StarRow filledCount={t.stars} isEn={isEn} />
-                  <span className="quote-score" dir="ltr">
-                    {t.score}
+        <div className="trust-marquee" dir="ltr" aria-label={isEn ? 'Client testimonials' : 'آراء العملاء'}>
+          <div className="trust-track">
+            {marqueeTestimonials.map((t, idx) => (
+              <article
+                key={`${t.author}-${idx}`}
+                className="quote-card"
+                dir={isEn ? 'ltr' : 'rtl'}
+                aria-hidden={idx >= testimonials.length ? true : undefined}
+              >
+                <div className="quote-top">
+                  <div className="quote-rating">
+                    <StarRow filledCount={t.stars} isEn={isEn} />
+                    <span className="quote-score" dir="ltr">
+                      {t.score}
+                    </span>
+                  </div>
+                  <span className="quote-mark" aria-hidden="true">
+                    “
                   </span>
                 </div>
-                <span className="quote-mark" aria-hidden="true">
-                  “
-                </span>
-              </div>
 
-              <p className="quote-text">&ldquo;{t.quote}&rdquo;</p>
+                <p className="quote-text">&ldquo;{t.quote}&rdquo;</p>
 
-              <div className="quote-author">
-                <div className="quote-author-main">
-                  <div className="quote-avatar">{t.initial}</div>
-                  <div>
-                    <strong>{t.author}</strong>
-                    <span>{t.org}</span>
+                <div className="quote-author">
+                  <div className="quote-author-main">
+                    <div className="quote-avatar">{t.initial}</div>
+                    <div>
+                      <strong>{t.author}</strong>
+                      <span>{t.org}</span>
+                    </div>
                   </div>
+                  <Link href="/works" className="quote-verified" tabIndex={idx >= testimonials.length ? -1 : undefined}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                    {isEn ? 'View Project' : 'عرض المشروع'}
+                  </Link>
                 </div>
-                <Link href="/works" className="quote-verified">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  {isEn ? 'View Project' : 'عرض المشروع'}
-                </Link>
-              </div>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </>
