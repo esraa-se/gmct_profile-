@@ -267,7 +267,7 @@ export default function ContactPage() {
                     type="text"
                     className="ct-input"
                     minLength={2}
-                    maxLength={40}
+                    maxLength={25}
                     aria-invalid={Boolean(nameError)}
                     aria-describedby={nameError ? 'ct-name-error' : undefined}
                     placeholder={isEn ? 'e.g. Ahmed Mohamed' : 'مثال: أحمد محمد'}
