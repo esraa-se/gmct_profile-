@@ -23,7 +23,7 @@ export default function Navbar() {
   const accountHref = userName ? '/account' : '/login';
   const trimmedUser = userName.trim();
   const displayUserName =
-    trimmedUser.length > 14 ? `${trimmedUser.slice(0, 14)}…` : trimmedUser;
+    trimmedUser.length > 10 ? `${trimmedUser.slice(0, 10)}…` : trimmedUser;
 
   const navItems = isEn
     ? [

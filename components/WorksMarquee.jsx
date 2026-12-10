@@ -28,7 +28,7 @@ export default function WorksMarquee() {
             return (
               <Link
                 key={`${w.slug}-${idx}`}
-                href="/works"
+                href={`/works?project=${w.slug}`}
                 className="work-card"
                 dir={isEn ? 'ltr' : 'rtl'}
                 data-work-title={title}

@@ -36,6 +36,7 @@ export default function WorksPage() {
   const { isEn } = useLanguage();
   const [activeFilter, setActiveFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [highlightedSlug, setHighlightedSlug] = useState('');
 
   const filterCounts = useMemo(() => {
     const counts = { all: WORKS_LIST.length };
@@ -57,11 +58,35 @@ export default function WorksPage() {
   }, [activeFilter, searchQuery]);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const targetSlug = params.get('project') || window.location.hash.replace(/^#/, '');
+    if (!targetSlug) return;
+    if (!WORKS_LIST.some((w) => w.slug === targetSlug)) return;
+
+    setHighlightedSlug(targetSlug);
+    const cards = Array.from(document.querySelectorAll('.pf-card[data-pf-reveal]'));
+    cards.forEach((c) => c.classList.add('pf-in'));
+
+    const t1 = setTimeout(() => {
+      const el = document.getElementById(`work-${targetSlug}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 180);
+    const t2 = setTimeout(() => setHighlightedSlug(''), 2800);
+
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, []);
+
+  useEffect(() => {
     const cards = Array.from(document.querySelectorAll('.pf-card[data-pf-reveal]'));
     if (!cards.length) return;
 
+    const params = new URLSearchParams(window.location.search);
+    const hasProjectParam = Boolean(params.get('project'));
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) {
+    if (reducedMotion || hasProjectParam) {
       cards.forEach((c) => c.classList.add('pf-in'));
       return;
     }
@@ -218,7 +243,7 @@ export default function WorksPage() {
                       key={work.slug}
                       id={`work-${work.slug}`}
                       data-pf-reveal
-                      className="pf-card"
+                      className={`pf-card${highlightedSlug === work.slug ? ' pf-card--highlighted pf-in' : ''}`}
                       style={{ '--card-delay': `${(idx % 3) * 70}ms` }}
                     >
                       <div className="pf-card-top">

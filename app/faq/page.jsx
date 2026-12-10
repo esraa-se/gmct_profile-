@@ -195,9 +195,13 @@ export default function FaqPage() {
 
   const selectCategory = (catId) => {
     setActiveCat(catId);
+    setSearchQuery('');
     if (catId !== 'all') {
       const firstInCat = FAQ_ITEMS.find((item) => item.cat === catId);
       if (firstInCat) setOpenIds(new Set([firstInCat.id]));
+    }
+    if (bodyRef.current) {
+      bodyRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
