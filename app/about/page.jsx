@@ -453,8 +453,6 @@ export default function AboutPage() {
                   <li
                     key={st.num}
                     className={`st-journey-step${isLit ? ' is-lit' : ''}${isLineLit ? ' is-line-lit' : ''}`}
-                    data-reveal
-                    style={{ '--rd': `${idx * 85}ms` }}
                   >
                     <div className="st-journey-marker" aria-hidden="true">
                       <span className="st-journey-node" dir="ltr">
@@ -525,8 +523,6 @@ export default function AboutPage() {
                   <div
                     key={item.qEn}
                     className={`faq-item${isOpen ? ' open' : ''}`}
-                    data-reveal
-                    style={{ '--rd': `${idx * 85}ms` }}
                   >
                     <button
                       type="button"
