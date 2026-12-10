@@ -185,7 +185,7 @@ export default function RegisterPage() {
               className="ct-input"
               autoComplete="name"
               minLength={2}
-              maxLength={60}
+              maxLength={40}
               aria-invalid={Boolean(fieldErrors.name)}
               aria-describedby={fieldErrors.name ? 'reg-name-error' : undefined}
               placeholder={isEn ? 'e.g. Ahmed Mohamed' : 'مثال: أحمد محمد'}

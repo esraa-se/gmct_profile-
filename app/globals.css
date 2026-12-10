@@ -5218,9 +5218,9 @@ html.lenis body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding-top: 104px;
-  padding-bottom: 40px;
+  justify-content: flex-start;
+  padding-top: 108px;
+  padding-bottom: 48px;
 }
 
 .au-main .au-card {
