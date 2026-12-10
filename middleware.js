@@ -6,13 +6,7 @@ export function middleware(request) {
 
   if (!localeMatch) {
     const queryLang = searchParams.get('lang');
-    const cookieLang = request.cookies.get('gmct_lang')?.value;
-    const lang =
-      queryLang === 'en' || queryLang === 'ar'
-        ? queryLang
-        : cookieLang === 'en'
-          ? 'en'
-          : 'ar';
+    const lang = queryLang === 'en' ? 'en' : 'ar';
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = `/${lang}${pathname === '/' ? '' : pathname}`;
     redirectUrl.searchParams.delete('lang');
