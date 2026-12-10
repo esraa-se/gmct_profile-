@@ -242,8 +242,7 @@ export default function WorksPage() {
                     <article
                       key={work.slug}
                       id={`work-${work.slug}`}
-                      data-pf-reveal
-                      className={`pf-card${highlightedSlug === work.slug ? ' pf-card--highlighted pf-in' : ''}`}
+                      className={`pf-card${highlightedSlug === work.slug ? ' pf-card--highlighted' : ''}`}
                       style={{ '--card-delay': `${(idx % 3) * 70}ms` }}
                     >
                       <div className="pf-card-top">
