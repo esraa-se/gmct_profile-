@@ -1,5 +1,6 @@
 'use client';
 
+import Link from './LocalizedLink';
 import { useLanguage } from './LanguageProvider';
 
 const STATS_BASE = [
@@ -238,12 +239,12 @@ export default function TrustSection() {
                     <span>{t.org}</span>
                   </div>
                 </div>
-                <span className="quote-verified">
+                <Link href="/works" className="quote-verified">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M20 6 9 17l-5-5" />
                   </svg>
-                  {isEn ? 'Verified Client' : 'عميل موثق'}
-                </span>
+                  {isEn ? 'View Project' : 'عرض المشروع'}
+                </Link>
               </div>
             </article>
           ))}
